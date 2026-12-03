@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "title": { "en": "OpenKodo provider", "zh": "OpenKodo 插件索引" },
+  "plugins": [
+    {
+      "name": "dsh-openkodo",
+      "title": { "en": "OpenKodo provider", "zh": "OpenKodo 模型接入" },
+      "description": {
+        "en": "Connects DSH to OpenKodo chat models available to your key, with supported thinking levels and settings for quotas, prices and model visibility.",
+        "zh": "在 DSH 中接入当前密钥可用的 OpenKodo 对话模型与思考档位，并在设置页显示额度、价格和模型可见性选项。"
+      },
+      "author": "Skylloolo",
+      "icon": "assets/icon.svg",
+      "homepage": "https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.4",
+      "repository": { "url": "https://github.com/Skylloolo/dsh-openkodo-provider" },
+      "versions": [
+        {
+          "version": "0.4.4",
+          "publishTimestamp": 1796271320,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Skylloolo/dsh-openkodo-provider",
+            "commit": "e2f62047680a8c94a711cac90f9404ac85ffc7ff"
+          },
+          "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0-0" }
+        }
+      ]
+    }
+  ]
+}
