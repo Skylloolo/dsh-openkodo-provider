@@ -3,7 +3,7 @@
   "title": { "en": "OpenKodo provider", "zh": "OpenKodo 插件索引" },
   "plugins": [
     {
-      "name": "dsh-openkodo",
+      "name": "dsh-openkodo-provider",
       "title": { "en": "OpenKodo provider", "zh": "OpenKodo 模型接入" },
       "description": {
         "en": "Connects DSH to OpenKodo chat models available to your key, with supported thinking levels, shared subscription usage bars, and model visibility settings.",
@@ -11,26 +11,16 @@
       },
       "author": "Skylloolo",
       "icon": "assets/icon.svg",
-      "homepage": "https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.5",
+      "homepage": "https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.6",
       "repository": { "url": "https://github.com/Skylloolo/dsh-openkodo-provider" },
       "versions": [
         {
-          "version": "0.4.5",
-          "publishTimestamp": 1796314931,
+          "version": "0.4.6",
+          "publishTimestamp": 1796316212,
           "source": {
             "type": "git",
             "url": "https://github.com/Skylloolo/dsh-openkodo-provider",
-            "commit": "30acf0621273ac959654253050a32eeee4b43c3f"
-          },
-          "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0-0" }
-        },
-        {
-          "version": "0.4.4",
-          "publishTimestamp": 1796271320,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/Skylloolo/dsh-openkodo-provider",
-            "commit": "e2f62047680a8c94a711cac90f9404ac85ffc7ff"
+            "commit": "9e6522d915c037e1c67572903511c3ec27e9adb0"
           },
           "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0-0" }
         }
