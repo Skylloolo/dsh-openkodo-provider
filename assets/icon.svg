@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <!--
+    OpenKodo route mark: an open gateway emitting two arcs, read as "a key
+    opens the way". Drawn inside the 36-unit tile the Host paints, with the
+    subject spanning 18–24 units so it survives the 30 px plugin row.
+  -->
+  <defs>
+    <linearGradient id="okArc" gradientUnits="userSpaceOnUse" x1="7" y1="26" x2="29" y2="9">
+      <stop offset="0" stop-color="#4E8FF0"/>
+      <stop offset="1" stop-color="#3FD0C0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#okArc)" stroke-linecap="round">
+    <path d="M8.1 19.9A10.5 10.5 0 0 1 27.9 19.9" stroke-width="3.2"/>
+    <path d="M13.8 21.05A4.7 4.7 0 0 1 22.2 21.05" stroke-width="2.6"/>
+  </g>
+  <circle cx="18" cy="25.2" r="2.5" fill="url(#okArc)"/>
+</svg>

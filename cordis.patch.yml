@@ -1,0 +1,10 @@
+# OpenKodo provider route.
+#
+# The route itself is registered by the plugin; this entry only mounts it in
+# the profile. Configuration lives in the user settings section of the same
+# namespace, so a change there reaches the next request without a restart.
+- insert:
+    - id: openkodo
+      name: dsh-openkodo
+      config:
+        apiKeyEnv: OPENKODO_API_KEY

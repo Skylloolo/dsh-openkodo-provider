@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "OpenKodo",
+    "description": "OpenKodo for DeepSeek Harness: shared monthly and rolling 5-hour and 7-day allowances shown in $, per-model 5-hour request bars, visibility checkboxes, and official USD catalogue rates. Quotas are reported by the official usage API; unreported model windows are never presented as zero usage or invented monthly allowances. Keys and account email never enter browser responses.",
+    "detail": "docs/DETAIL.md"
+  }
+}
