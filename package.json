@@ -1,12 +1,12 @@
 {
   "name": "dsh-openkodo",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "scripts": {
     "test": "node --check lib/client.js && node scripts/static-check.mjs && node scripts/host-regression.mjs && node scripts/effort-regression.mjs"
   },
   "private": true,
   "type": "module",
-  "description": "OpenKodo model provider for DSH with account-aware model selection, thinking levels, quota and prices.",
+  "description": "OpenKodo model provider for DSH with account-aware model selection, Thinking levels and shared subscription usage.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Skylloolo/dsh-openkodo-provider.git"

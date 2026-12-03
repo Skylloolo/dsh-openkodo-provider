@@ -1,12 +1,12 @@
 # OpenKodo provider for DeepSeek Harness
 
-Use OpenKodo chat models and their supported thinking levels in DeepSeek Harness. The model picker shows chat models verified for your key. **Settings → OpenKodo** manages the key, quota and model visibility, and shows public prices separately from account availability. This is an independent integration, not an official OpenKodo plugin.
+Use OpenKodo chat models and their supported thinking levels in DeepSeek Harness. The model picker shows chat models verified for your key. **Settings → OpenKodo** manages the key, shared subscription usage and model visibility. This is an independent integration, not an official OpenKodo plugin.
 
 在 DeepSeek Harness 中使用 OpenKodo 对话模型。「设置 → OpenKodo」可保存密钥、查看月度和滚动额度、选择要显示的模型；可用的思考档位由 OpenKodo 按当前账号返回。本项目与 OpenKodo 官方无隶属关系。
 
 ## Install and configure / 安装与配置
 
-1. Download `dsh-openkodo-0.4.4.tgz` from the [v0.4.4 GitHub Release](https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.4), then choose **Plugins → Add plugin** in DSH and select the local `.tgz`. For CLI users, run `dsh plugin --profile <profile> add ./dsh-openkodo-0.4.4.tgz`. This registers the `openkodo` provider; no plug-in build or npm account is required.
+1. Download `dsh-openkodo-0.4.5.tgz` from the [v0.4.5 GitHub Release](https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.5), then choose **Plugins → Add plugin** in DSH and select the local `.tgz`. For CLI users, run `dsh plugin --profile <profile> add ./dsh-openkodo-0.4.5.tgz`. This registers the `openkodo` provider; no plug-in build or npm account is required.
 2. Create an API key in the OpenKodo console. Open **Settings → OpenKodo** and save it. The default credential reference is `OPENKODO_API_KEY`.
 3. Pick an OpenKodo model in the composer. If OpenKodo reports supported reasoning levels for that exact model and key, select an effort in the native model menu. **Provider default** leaves the setting to OpenKodo; **Off** is shown only when the gateway reports a supported way to disable thinking.
 
@@ -22,18 +22,19 @@ A key saved in the DSH credential store takes priority over one in the launch en
 
 ## What the page shows
 
+The dashboard puts shared subscription usage first: the 5-hour, 7-day and monthly cards show **percent used** and the amount used against the limit. Narrow settings panels stack the cards. The header links to the official usage page and jumps to the key editor at the bottom.
+
 | Where | Data and units |
 | --- | --- |
-| Monthly pool | Included, used and remaining subscription allowance, shown in **$**; renewal time when available. |
-| 5-hour and 7-day windows | Shared rolling subscription usage and limits, shown in **$**. Request counts are shown separately when reported. |
-| Checked model rows | That model's **5-hour request count and limit**, when reported; never a dollar balance. A missing model window does not mean zero use. |
-| Model catalogue | Public **USD per million tokens** for input, output, cache reads and cache writes, plus the credit multiplier when reported. Not a charge, balance or usage total. |
+| Monthly pool | Subscription allowance used and included, shown in **$**, with the renewal time when available. |
+| 5-hour and 7-day windows | Shared rolling usage and limits, shown in **$**. The 7-day card shows the next reported release time when valid. |
+| Model checklist | A searchable checklist with account access notes and two columns when space permits. No rates are shown. |
 
-[OpenKodo's billing guide](https://openkodo.dev/docs/billing) distinguishes subscription credits from wallet dollars. Its [plugin usage API](https://openkodo.dev/docs/api) reports shared account totals, not per-model money spent, per-model monetary balance, or wallet balance. The plugin does not estimate those fields from prices or request counts. `period_end` is the monthly renewal time. The rolling cards show a reported release time only when it is future-dated and plausible for the window; they do not turn conflicting timestamps into a countdown.
+[OpenKodo's billing guide](https://openkodo.dev/docs/billing) distinguishes subscription credits from wallet dollars. Its [plugin usage API](https://openkodo.dev/docs/api) reports shared account totals, not per-model money spent, per-model monetary balance, or wallet balance. The plugin does not estimate those fields from prices or request counts. `period_end` is the monthly renewal time. The 7-day card shows the reported expiry of the oldest usage only when it is future-dated and plausible for the window. This is when some usage starts to roll off, not a full weekly reset. For account-wide cost trends and actual costs by model, use the [official usage dashboard](https://openkodo.dev/dashboard/usage).
 
 The model checklist does not change model preferences until saved. **Automatic** follows chat models available to the current key, including future additions; **Explicit selection** shows the intersection of saved IDs and available models. Saved preferences are retained when a model is absent or unavailable, so it can reappear on recovery without another save. Hiding a model leaves existing sessions free to use it if it is still routable.
 
-**Refresh models** checks both the public pricing catalogue and the authenticated model list, bypassing their caches. A public listing is not evidence that a model is available to every key. If OpenKodo's authenticated list omits it, it can still appear with prices in Settings, but not as a new choice in the composer. A temporary outage can retain the last verified list for the same key, marked stale; an empty verified list, a rejected key, or replacing the key does not retain older account results. If public pricing has never loaded, account verification still runs and confirmed chat models can appear without prices.
+**Refresh models** checks both the public pricing catalogue and the authenticated model list, bypassing their caches. A public listing is not evidence that a model is available to every key. If OpenKodo's authenticated list omits it, it can still appear as unavailable in Settings, but not as a new choice in the composer. A temporary outage can retain the last verified list for the same key, marked stale; an empty verified list, a rejected key, or replacing the key does not retain older account results. If the public catalogue has never loaded, account verification still runs and confirmed chat models can still appear.
 
 ## Advanced profile configuration
 
