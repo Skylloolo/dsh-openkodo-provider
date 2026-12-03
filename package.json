@@ -1,6 +1,6 @@
 {
-  "name": "dsh-openkodo",
-  "version": "0.4.5",
+  "name": "dsh-openkodo-provider",
+  "version": "0.4.6",
   "scripts": {
     "test": "node --check lib/client.js && node scripts/static-check.mjs && node scripts/host-regression.mjs && node scripts/effort-regression.mjs"
   },

@@ -6,7 +6,7 @@ Use OpenKodo chat models and their supported thinking levels in DeepSeek Harness
 
 ## Install and configure / 安装与配置
 
-1. Download `dsh-openkodo-0.4.5.tgz` from the [v0.4.5 GitHub Release](https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.5), then choose **Plugins → Add plugin** in DSH and select the local `.tgz`. For CLI users, run `dsh plugin --profile <profile> add ./dsh-openkodo-0.4.5.tgz`. This registers the `openkodo` provider; no plug-in build or npm account is required.
+1. Download `dsh-openkodo-provider-0.4.6.tgz` from the [v0.4.6 GitHub Release](https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.6), then choose **Plugins → Add plugin** in DSH and select the local `.tgz`. For CLI users, run `dsh plugin --profile <profile> add ./dsh-openkodo-provider-0.4.6.tgz`. This registers the `openkodo` provider; no plug-in build or npm account is required.
 2. Create an API key in the OpenKodo console. Open **Settings → OpenKodo** and save it. The default credential reference is `OPENKODO_API_KEY`.
 3. Pick an OpenKodo model in the composer. If OpenKodo reports supported reasoning levels for that exact model and key, select an effort in the native model menu. **Provider default** leaves the setting to OpenKodo; **Off** is shown only when the gateway reports a supported way to disable thinking.
 
@@ -16,7 +16,7 @@ Use OpenKodo chat models and their supported thinking levels in DeepSeek Harness
 
 **从「发现」安装：**启用「自定义插件索引」，在「插件 → 发现 → 添加索引源」粘贴上面的索引地址，再搜索「OpenKodo 模型接入」。这是作者维护的索引，不等同于第三方市场审核通过。
 
-**Avoid conflicts:** this bundle is `dsh-openkodo` with provider ID `openkodo`. It is not the other community project with the same package name. Do not install both in one profile. When replacing an earlier local build or a different OpenKodo provider, remove the old bundle before installing this one, and confirm that the expected provider and key are selected before sending a request.
+**Avoid conflicts:** this bundle is `dsh-openkodo-provider`; its provider ID stays `openkodo` so saved model selections keep working. It is a separate project from the community `dsh-openkodo` package, which also registers an `openkodo` route. Do not install both in one profile. If you installed this plugin earlier under the name `dsh-openkodo`, remove that bundle first and re-save the profile row under the new name. When replacing an earlier local build or a different OpenKodo provider, remove the old bundle before installing this one, and confirm that the expected provider and key are selected before sending a request.
 
 A key saved in the DSH credential store takes priority over one in the launch environment. Clearing a stored key can reveal the environment fallback. Disabling the plugin does not delete its key.
 

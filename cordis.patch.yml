@@ -5,6 +5,6 @@
 # namespace, so a change there reaches the next request without a restart.
 - insert:
     - id: openkodo
-      name: dsh-openkodo
+      name: dsh-openkodo-provider
       config:
         apiKeyEnv: OPENKODO_API_KEY
