@@ -12,6 +12,10 @@ Use OpenKodo chat models and their supported thinking levels in DeepSeek Harness
 
 中文快速安装：从上面的 GitHub Release 下载 `.tgz` → 在 DSH「插件 → 添加插件」选择本地文件 → 在「设置 → OpenKodo」保存密钥 → 在对话输入框选择 OpenKodo 模型。该包在 DSH `0.2.2-rc.5` 上验证；CLI 需要 Node.js `24.9.0` 或更新版本。
 
+**Install from Discover:** enable DSH's optional **Custom Plugin Index** bundle, then add this [maintainer-provided index URL](https://raw.githubusercontent.com/Skylloolo/dsh-openkodo-provider/main/market-index.json) via **Plugins → Discover → Add index source**. Search for **OpenKodo provider**. This index pins an exact release commit and does not require npm or approval by a community directory.
+
+**从「发现」安装：**启用「自定义插件索引」，在「插件 → 发现 → 添加索引源」粘贴上面的索引地址，再搜索「OpenKodo 模型接入」。这是作者维护的索引，不等同于第三方市场审核通过。
+
 **Avoid conflicts:** this bundle is `dsh-openkodo` with provider ID `openkodo`. It is not the other community project with the same package name. Do not install both in one profile. When replacing an earlier local build or a different OpenKodo provider, remove the old bundle before installing this one, and confirm that the expected provider and key are selected before sending a request.
 
 A key saved in the DSH credential store takes priority over one in the launch environment. Clearing a stored key can reveal the environment fallback. Disabling the plugin does not delete its key.
