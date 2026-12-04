@@ -6,7 +6,7 @@ Use OpenKodo chat models and their supported thinking levels in DeepSeek Harness
 
 ## Install and configure / 安装与配置
 
-1. Download `dsh-openkodo-provider-0.4.6.tgz` from the [v0.4.6 GitHub Release](https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.6), then choose **Plugins → Add plugin** in DSH and select the local `.tgz`. For CLI users, run `dsh plugin --profile <profile> add ./dsh-openkodo-provider-0.4.6.tgz`. This registers the `openkodo` provider; no plug-in build or npm account is required.
+1. Download `dsh-openkodo-provider-0.4.7.tgz` from the [v0.4.7 GitHub Release](https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.7), then choose **Plugins → Add plugin** in DSH and select the local `.tgz`. For CLI users, run `dsh plugin --profile <profile> add ./dsh-openkodo-provider-0.4.7.tgz`. This registers the `openkodo` provider; no plug-in build or npm account is required.
 2. Create an API key in the OpenKodo console. Open **Settings → OpenKodo** and save it. The default credential reference is `OPENKODO_API_KEY`.
 3. Pick an OpenKodo model in the composer. If OpenKodo reports supported reasoning levels for that exact model and key, select an effort in the native model menu. **Provider default** leaves the setting to OpenKodo; **Off** is shown only when the gateway reports a supported way to disable thinking.
 

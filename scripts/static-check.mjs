@@ -91,7 +91,10 @@ assert.match(source, /ctx\.locale\.register\(LOCALE_NS, \{ en, zh \}\)/)
 assert.equal(manifest.dsh.client.platform, 'web')
 assert.ok(manifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-connection'))
 assert.equal(manifest.exports['./client'], './lib/client.js')
-assert.match(await read('../cordis.patch.yml'), /id: openkodo\s+name: dsh-openkodo/)
+assert.match(await read('../cordis.patch.yml'), /id: openkodo\s+name: dsh-openkodo-provider/)
+// DSH loads the client bundle under the package name; the module must register under that same id.
+const loaderId = /window\.__ModuleLoader__\.load\(\{\s*id: '([^']+)'/.exec(source)?.[1]
+assert.equal(loaderId, manifest.name, 'client module id must equal the package name')
 for (const lang of ['en', 'zh']) {
   const { meta } = JSON.parse(await read(`../locale/${lang}.json`))
   assert.equal(meta.title, 'OpenKodo')
