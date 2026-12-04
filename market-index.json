@@ -11,16 +11,16 @@
       },
       "author": "Skylloolo",
       "icon": "assets/icon.svg",
-      "homepage": "https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.6",
+      "homepage": "https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.7",
       "repository": { "url": "https://github.com/Skylloolo/dsh-openkodo-provider" },
       "versions": [
         {
-          "version": "0.4.6",
-          "publishTimestamp": 1796316212,
+          "version": "0.4.7",
+          "publishTimestamp": 1796404865,
           "source": {
             "type": "git",
             "url": "https://github.com/Skylloolo/dsh-openkodo-provider",
-            "commit": "9e6522d915c037e1c67572903511c3ec27e9adb0"
+            "commit": "f8af550929f7e8dc095ef771a713d77327894c02"
           },
           "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0-0" }
         }
