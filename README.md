@@ -6,11 +6,11 @@ Use OpenKodo chat models and their supported thinking levels in DeepSeek Harness
 
 ## Install and configure / 安装与配置
 
-1. Download `dsh-openkodo-provider-0.4.7.tgz` from the [v0.4.7 GitHub Release](https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.4.7), then choose **Plugins → Add plugin** in DSH and select the local `.tgz`. For CLI users, run `dsh plugin --profile <profile> add ./dsh-openkodo-provider-0.4.7.tgz`. This registers the `openkodo` provider; no plug-in build or npm account is required.
+1. Download `dsh-openkodo-provider-0.5.0.tgz` from the [v0.5.0 GitHub Release](https://github.com/Skylloolo/dsh-openkodo-provider/releases/tag/v0.5.0), then choose **Plugins → Add plugin** in DSH and select the local `.tgz`. For CLI users, run `dsh plugin --profile <profile> add ./dsh-openkodo-provider-0.5.0.tgz`. This registers the `openkodo` provider; no plug-in build or npm account is required.
 2. Create an API key in the OpenKodo console. Open **Settings → OpenKodo** and save it. The default credential reference is `OPENKODO_API_KEY`.
 3. Pick an OpenKodo model in the composer. If OpenKodo reports supported reasoning levels for that exact model and key, select an effort in the native model menu. **Provider default** leaves the setting to OpenKodo; **Off** is shown only when the gateway reports a supported way to disable thinking.
 
-中文快速安装：从上面的 GitHub Release 下载 `.tgz` → 在 DSH「插件 → 添加插件」选择本地文件 → 在「设置 → OpenKodo」保存密钥 → 在对话输入框选择 OpenKodo 模型。该包在 DSH `0.2.2-rc.5` 上验证；CLI 需要 Node.js `24.9.0` 或更新版本。
+中文快速安装：从上面的 GitHub Release 下载 `.tgz` → 在 DSH「插件 → 添加插件」选择本地文件 → 在「设置 → OpenKodo」保存密钥 → 在对话输入框选择 OpenKodo 模型。本版面向 DSH `0.3.0-rc.3` 及以上、`0.4.0` 之前的版本，CLI 需要 Node.js `^24.22.3 || >=26.13.1`。DSH `0.2.x` 请继续使用 `v0.4.7`。
 
 **Install from Discover:** enable DSH's optional **Custom Plugin Index** bundle, then add this [maintainer-provided index URL](https://raw.githubusercontent.com/Skylloolo/dsh-openkodo-provider/main/market-index.json) via **Plugins → Discover → Add index source**. Search for **OpenKodo provider**. This index pins an exact release commit and does not require npm or approval by a community directory.
 
@@ -63,4 +63,4 @@ From the source checkout with DSH's Host dependencies resolvable:
 npm test
 ```
 
-The offline tests cover Host contracts, static client checks and reasoning-effort serialization through the Pi adapter. They do not need an account key and are not a desktop UI test. Test scripts are not part of the install bundle. The GitHub Release asset is the prepackaged install artifact; the repository contains the JavaScript source.
+The offline tests cover Host contracts, static client checks and reasoning-effort serialization through the Pi adapter. They do not need an account key and are not a desktop UI test. Test scripts are not part of the install bundle. The GitHub Release asset is the prepackaged install artifact; the repository contains the JavaScript source. For DSH 0.3, run the checks against that runtime's dependencies (the older `0.2` dependency links are not a compatibility target for this release).

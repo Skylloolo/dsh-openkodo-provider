@@ -1,6 +1,6 @@
 {
   "name": "dsh-openkodo-provider",
-  "version": "0.4.7",
+  "version": "0.5.0",
   "scripts": {
     "test": "node --check lib/client.js && node scripts/static-check.mjs && node scripts/host-regression.mjs && node scripts/effort-regression.mjs"
   },
@@ -43,8 +43,8 @@
     "@deepseek-ai/cordis": ">=4.0.4"
   },
   "engines": {
-    "node": ">=24.9.0",
-    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.3.0-rc.3 <0.4.0-0"
   },
   "dsh": {
     "bundle": {

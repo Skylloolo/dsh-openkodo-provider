@@ -1,16 +1,10 @@
 /** Host-only regression checks; no browser, credentials, or real network. */
 import assert from 'node:assert/strict'
 import { apply, Config, fetchUsage, registerCatalogueRpc, registerUsageRpc } from '../lib/index.js'
-import { isVolatilePath, projectForm, volatileForm } from '@deepseek-ai/dsh-settings/schema'
 import SettingsForms from '@deepseek-ai/dsh-settings'
 
 // Exercise DSH's real settings projection/mutation with an in-memory profile.
-assert.deepEqual(Object.keys(Config.dict).filter(key => isVolatilePath(Config, [key])).sort(), ['apiKeyEnv', 'models'])
-const visibilityForm = volatileForm(Config)
-assert.ok(visibilityForm)
-assert.deepEqual(projectForm(visibilityForm, { apiKeyEnv: 'OPENKODO_API_KEY', models: ['model-b'], baseURL: 'not-editable' }), {
-  apiKeyEnv: 'OPENKODO_API_KEY', models: ['model-b'],
-})
+assert.deepEqual(Object.keys(Config.dict).filter(key => Config.dict[key].meta.volatile === true).sort(), ['apiKeyEnv', 'models'])
 let persistedProfile
 const settingsEntry = { options: { id: 'openkodo' }, fiber: { runtime: { Config } } }
 const settingsForms = Object.create(SettingsForms.prototype)
@@ -23,6 +17,11 @@ settingsForms.ownerContext = {
   },
 }
 settingsForms.describe = () => [{ ns: 'openkodo', revision: 7 }]
+await assert.rejects(
+  () => settingsForms.mutate('openkodo', [{ op: 'set', path: ['baseURL'], value: 'https://not-editable.invalid/v1' }], 7),
+  /not volatile/,
+  'ordinary configuration fields must not be editable through the volatile settings form',
+)
 await settingsForms.mutate('openkodo', [{ op: 'set', path: ['models'], value: ['model-b', 'model-c'] }], 7)
 assert.deepEqual(persistedProfile, { apiKeyEnv: 'OPENKODO_API_KEY', models: ['model-b', 'model-c'] })
 

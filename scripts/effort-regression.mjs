@@ -225,7 +225,11 @@ test('authenticated capabilities and real SSE requests use the exact per-model e
     ])
     assert.deepEqual(answers, Array.from({ length: 2 }, () => ({ text: 'OK', finish: 'stop' })))
     assert.equal(chats.length, sent + 2)
-    const byPrompt = new Map(chats.slice(sent).map(chat => [chat.body.messages.at(-1).content, chat]))
+    const promptOf = (chat) => {
+      const content = chat.body.messages.at(-1).content
+      return typeof content === 'string' ? content : content.map(part => part.text ?? '').join('')
+    }
+    const byPrompt = new Map(chats.slice(sent).map(chat => [promptOf(chat), chat]))
     assertWire(byPrompt.get(offPrompt), deepseek, 'none')
     assertWire(byPrompt.get(defaultPrompt), deepseek, undefined)
 
